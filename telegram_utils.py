@@ -17,7 +17,13 @@ def send_message(text: str, parse_mode: str = "HTML") -> bool:
     try:
         with urllib.request.urlopen(req, timeout=15) as resp:
             result = json.loads(resp.read())
-            return result.get("ok", False)
+            ok = result.get("ok", False)
+            if ok:
+                print(f"[tg] ✅ 訊息已發送 ({len(text)} chars)")
+            else:
+                print(f"[tg] ❌ API 錯誤: {result}")
+            return ok
     except Exception as e:
         print(f"[tg] send error: {e}")
+        print(text)
         return False
