@@ -253,15 +253,17 @@ def compute_score(taiex, stocks):
 
 def main():
     now = datetime.now(CST)
+    import os as _os
+    is_manual = _os.environ.get("GITHUB_EVENT_NAME") == "workflow_dispatch"
 
-    # 只在 9:25-9:40 之間執行
+    # 只在 9:25-9:40 之間執行（手動觸發除外）
     t = now.time()
-    if t < time(9, 25) or t > time(9, 40):
-        print(f"[skip] 非執行時段 ({now.strftime('%H:%M')})")
+    if not is_manual and (t < time(9, 25) or t > time(9, 40)):
+        print(f"[skip] 非執行時段 ({now.strftime('%H:%M')})，手動觸發可略過")
         return
 
-    # 非交易日跳過
-    if now.weekday() >= 5:
+    # 非交易日跳過（手動觸發除外）
+    if not is_manual and now.weekday() >= 5:
         return
 
     print(f"🔍 台股高點反轉偵測 — {now.strftime('%Y-%m-%d %H:%M')}")
