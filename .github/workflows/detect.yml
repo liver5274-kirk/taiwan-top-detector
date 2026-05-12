@@ -1,0 +1,28 @@
+name: 台股高點反轉偵測
+
+on:
+  schedule:
+    # 9:30 CST = 1:30 UTC 週一至週五
+    - cron: '30 1 * * 1-5'
+  workflow_dispatch:
+
+jobs:
+  detect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install dependencies
+        run: pip install twstock
+
+      - name: Run top detector
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: python detect_top.py
