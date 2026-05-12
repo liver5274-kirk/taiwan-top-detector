@@ -37,7 +37,7 @@ AI_STOCKS = [
 ]
 
 # 警報閾值
-TAIEX_WARNING = 49000       # 大盤警戒點位
+TAIEX_WARNING = 47000       # 大盤警戒點位
 LIMIT_UP_PCT = 9.5          # 漲停判斷 %（台股 10% 漲停，留 0.5% 緩衝）
 LIMIT_UP_MIN_COUNT = 3      # 漲停家數警戒
 VOLUME_SPIKE_RATIO = 2.0    # 爆量倍數（vs 5日均量）
